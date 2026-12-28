@@ -1,18 +1,85 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --background: #ffffff;
-    --foreground: #000000;
+  color-scheme: light dark;
+  --background: #fcfcfa;
+  --foreground: #1b1b19;
+  --muted: #6a6a65;
+  --link: #1f4fd1;
 }
 
-body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #161615;
+    --foreground: #deded8;
+    --muted: #93938c;
+    --link: #92b1ff;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background font-serif text-[1.0625rem] leading-[1.6] text-foreground;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2 {
+    @apply font-bold;
+  }
+
+  h1 {
+    @apply mb-3 text-2xl leading-tight;
+  }
+
+  h2 {
+    @apply mb-2 mt-10;
+  }
+
+  p + p {
+    @apply mt-4;
+  }
+
+  dl {
+    @apply my-7 space-y-5;
+  }
+
+  small {
+    @apply ml-1 text-[0.9375rem] text-muted;
+  }
+
+  ul {
+    @apply list-disc space-y-1.5 pl-5;
+  }
+
+  li::marker {
+    color: var(--muted);
+  }
+
+  a {
+    @apply text-link underline decoration-1 underline-offset-[3px];
+  }
+
+  a:hover {
+    @apply bg-link text-background no-underline;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  nav a {
+    @apply text-muted;
+  }
+
+  nav a[aria-current='page'] {
+    @apply text-foreground no-underline;
+  }
+
+  nav a:hover {
+    @apply bg-foreground text-background;
+  }
 }
